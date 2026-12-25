@@ -26,7 +26,7 @@ To host it on GitHub Pages, open **Settings > Pages**, set **Source** to **Deplo
 Everything you enter is saved in your browser's `localStorage`, on that device only.
 
 - Each browser keeps its own list, and there is no backup. Clearing the site's data deletes everything.
-- Safari deletes it after 7 days without use, unless the page is on your Home Screen. The Home Screen version keeps its own list, so add it before you start.
+- Safari deletes it once you have used Safari for 7 days without a tap on this page, unless TodoTile is on your Home Screen (**Share > Add to Home Screen**). The Home Screen version keeps its own list, so add it before you start.
 - It is not encrypted, and other pages under the same `github.io` address can read it. Don't put anything secret in a note.
 - The fonts load from Google Fonts, so Google sees a visitor's IP address.
 
@@ -38,5 +38,6 @@ Everything you enter is saved in your browser's `localStorage`, on that device o
 | `style.css` | The look, with the colours at the top |
 | `store.js` | Saving and loading. Replace this one file to use a database |
 | `app.js` | Everything the page does |
+| `manifest.webmanifest` | The name and icons used on a phone's Home Screen |
 
 The brand has three colours: lapis `#3E5CF0` for what is done or chosen, ink `#10131F` and paper `#FFFFFF`. Dark mode swaps ink and paper. English is set in Figtree and Persian in Vazirmatn.

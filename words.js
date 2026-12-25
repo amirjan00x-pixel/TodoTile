@@ -1,5 +1,5 @@
 /* The name and every word on the page. To rename the app, change APP_NAME here
-   and the same name in index.html. */
+   and the same name in index.html and manifest.webmanifest. */
 const APP_NAME = 'TodoTile';
 
 const WORDS = {

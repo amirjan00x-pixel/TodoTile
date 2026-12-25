@@ -1,16 +1,21 @@
 /* Brand: three colours, lapis, ink and paper. Every other tone is ink mixed into paper. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --lapis:#3e5cf0;--ink:#10131f;--paper:#ffffff;
---bg:light-dark(#ffffff,#10131f);--fg:light-dark(#10131f,#ffffff);
---soft:color-mix(in srgb,var(--fg) 66%,var(--bg));--edge:color-mix(in srgb,var(--fg) 50%,var(--bg));
---line:color-mix(in srgb,var(--fg) 12%,var(--bg));--faint:color-mix(in srgb,var(--fg) 7%,var(--bg))}
-:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+/* the tones are written out, because older phones cannot read light-dark() and color-mix() */
+--bg:#ffffff;--fg:#10131f;--soft:#61636b;--edge:#88898f;--line:#e2e3e4;--faint:#eeeeef}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]){color-scheme:dark;
+--bg:#10131f;--fg:#ffffff;--soft:#aeafb3;--edge:#88898f;--line:#2d2f3a;--faint:#21242f}}
+:root[data-mode=dark]{color-scheme:dark;
+--bg:#10131f;--fg:#ffffff;--soft:#aeafb3;--edge:#88898f;--line:#2d2f3a;--faint:#21242f}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(hover:none){html:has(dialog[open]){overflow:hidden}}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Figtree,Vazirmatn,system-ui,sans-serif;overflow-x:clip}
 h1,h2,p,ul{margin:0;padding:0}
 ul{list-style:none}
 button,input,textarea{font:inherit;color:inherit}
+button,label,summary{touch-action:manipulation}
 button{cursor:pointer;background:none;border:0;padding:0;min-height:44px}
 button:disabled{cursor:default;opacity:.3}
 svg{display:block}
@@ -21,7 +26,7 @@ svg{display:block}
 [dir=rtl] .flip{transform:scaleX(-1)}
 @media(hover:hover){.ic:hover:enabled,.quiet:hover,.chips button:hover{background:var(--faint)}}
 
-.wrap{max-width:1040px;margin-inline:auto;padding:0 20px 72px}
+.wrap{max-width:1040px;margin-inline:auto;padding:0 max(20px,env(safe-area-inset-right,0px)) calc(72px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 header{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:600}
 .brand svg{width:24px;height:24px;fill:var(--lapis)}
@@ -109,7 +114,7 @@ details[open] summary .i{transform:rotate(180deg)}
 .track{height:6px;border-radius:3px;background:var(--faint);margin-block:6px 4px;overflow:hidden}
 .track i{display:block;height:100%;border-radius:3px;background:var(--lapis)}
 
-dialog{border:0;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));width:100%;max-width:100%;max-height:92vh;margin:auto 0 0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--fg);overflow:auto}
+dialog{border:0;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));width:100%;max-width:100%;max-height:92vh;max-height:92dvh;margin:auto 0 0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--fg);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#10131f99}
 dialog[open]{animation:up .28s cubic-bezier(.2,.9,.3,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -136,7 +141,7 @@ legend{font-weight:600;padding:0}
 dialog{width:420px;margin:auto;border-radius:24px;padding:16px 28px 24px}
 }
 @media(min-width:900px){
-.wrap{padding-inline:40px}
+.wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
 main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 352px;column-gap:96px}
 .head{padding-top:28px;align-items:flex-start}.list{padding-top:20px}.month{margin-top:0;padding-top:324px}
 h1{font-size:52px}

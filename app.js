@@ -61,10 +61,10 @@ function best(h) {
   if (ks.length) for (let k = ks[0]; k <= add(today, step - 1); k = add(k, step)) { run = met(h, k) ? run + 1 : 0; if (run > top) top = run; }
   return top;
 }
-/* share of what was due between two days, today counted only once it is ticked */
+/* share of what was due between two days, today included; a habit with a weekly goal can still wait for another day, so its today counts once it is ticked */
 function share(h, from, to) {
   let n = 0, d = 0;
-  for (let k = from; k <= to; k = add(k, 1)) if (on([h], k).length && (k !== today || h.days[k])) { n++; if (h.days[k]) d++; }
+  for (let k = from; k <= to; k = add(k, 1)) if (on([h], k).length && (k !== today || h.goal === 7 || h.days[k])) { n++; if (h.days[k]) d++; }
   const due = n && Math.max(1, n * h.goal / 7);
   return {due, d: Math.min(d, due)};
 }
@@ -316,7 +316,7 @@ $('next').onclick = () => { view = firstOf(add(view, 32)); render(); };
 /* language and mode */
 const mq = matchMedia('(prefers-color-scheme:dark)');
 const isDark = () => root.dataset.mode ? root.dataset.mode === 'dark' : mq.matches;
-function drawMode() { const d = isDark(); $('mode').setAttribute('aria-pressed', d); $('moon').toggleAttribute('hidden', d); $('sun').toggleAttribute('hidden', !d); }
+function drawMode() { const d = isDark(); $('mode').setAttribute('aria-pressed', d); $('moon').toggleAttribute('hidden', d); $('sun').toggleAttribute('hidden', !d); $('bar').content = d ? '#10131f' : '#ffffff'; }
 function setMode(m) { if (m) root.dataset.mode = m; else delete root.dataset.mode; drawMode(); }
 function setLang(l) {
   lang = l; t = WORDS[l]; root.lang = l; root.dir = l === 'fa' ? 'rtl' : 'ltr'; document.title = t.brand;
