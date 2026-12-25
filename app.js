@@ -316,7 +316,7 @@ $('next').onclick = () => { view = firstOf(add(view, 32)); render(); };
 /* language and mode */
 const mq = matchMedia('(prefers-color-scheme:dark)');
 const isDark = () => root.dataset.mode ? root.dataset.mode === 'dark' : mq.matches;
-function drawMode() { const d = isDark(); $('mode').setAttribute('aria-pressed', d); $('moon').toggleAttribute('hidden', d); $('sun').toggleAttribute('hidden', !d); $('bar').content = d ? '#10131f' : '#ffffff'; }
+function drawMode() { const d = isDark(); $('mode').setAttribute('aria-pressed', d); $('moon').toggleAttribute('hidden', d); $('sun').toggleAttribute('hidden', !d); $('bar')?.setAttribute('content', d ? '#10131f' : '#ffffff'); }
 function setMode(m) { if (m) root.dataset.mode = m; else delete root.dataset.mode; drawMode(); }
 function setLang(l) {
   lang = l; t = WORDS[l]; root.lang = l; root.dir = l === 'fa' ? 'rtl' : 'ltr'; document.title = t.brand;
