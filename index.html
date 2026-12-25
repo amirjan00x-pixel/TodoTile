@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TodoTile</title>
+<meta name="description" content="A minimal daily habit tracker in English and Persian. Everything stays in your browser.">
+<meta name="apple-mobile-web-app-title" content="TodoTile">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+{ // before first paint, so neither the language nor the mode flashes
+  const r = document.documentElement, get = k => { try { return localStorage.getItem('daily-habits.' + k); } catch { return null; } };
+  if (get('lang') === 'fa') { r.lang = 'fa'; r.dir = 'rtl'; }
+  const m = get('mode'); if (m === 'dark' || m === 'light') r.dataset.mode = m;
+}
+function loadFailed() { document.getElementById('msg').textContent = 'This page couldn’t load fully. Check your connection, then refresh it.'; }
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="s" d="M0,-9.5L2.78,-6.72L6.72,-6.72L6.72,-2.78L9.5,0L6.72,2.78L6.72,6.72L2.78,6.72L0,9.5L-2.78,6.72L-6.72,6.72L-6.72,2.78L-9.5,0L-6.72,-2.78L-6.72,-6.72L-2.78,-6.72Z"/></defs></svg>
+<div class="wrap">
+<header>
+  <div class="brand"><svg viewBox="-10 -10 20 20" aria-hidden="true"><use href="#s"/></svg><span data-t="brand">TodoTile</span></div>
+  <div class="tools">
+    <button class="ic" id="lang" type="button" lang="fa">فا</button>
+    <button class="ic" id="mode" type="button" aria-pressed="false"><svg class="i" id="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg><svg class="i" id="sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg></button>
+  </div>
+</header>
+<main>
+  <div>
+  <div class="head"><div><h1 id="dayname">Today</h1><p id="date"></p></div><button class="quiet" id="back" type="button" data-t="back" hidden>Back to today</button></div>
+  <div class="star" id="star" role="img" aria-label=""><svg viewBox="-100 -100 200 200" aria-hidden="true"><g id="petals"></g><text class="n" id="done" y="7"></text><text class="of" id="of" y="23"></text><path id="ok" d="M-15 1 -4 12 17 -11"/></svg></div>
+  <section class="list" aria-labelledby="dayname">
+    <p class="warn" id="warn" role="alert" hidden></p>
+    <p class="msg" id="msg" role="status">Loading…</p>
+    <noscript><p class="warn">TodoTile needs JavaScript. Turn it on for this page, then refresh it.</p></noscript>
+    <ul id="list"></ul>
+    <form class="row" id="form" autocomplete="off"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><input id="name" maxlength="60" enterkeyhint="done"><button class="go" id="add" data-t="add" hidden>Add</button></form>
+    <ul id="notes"></ul>
+    <form class="row" id="noterow" autocomplete="off"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5l3 3L8 19l-4 1ZM14 7l3 3"/></svg><textarea id="note" rows="1" maxlength="280" dir="auto" enterkeyhint="done"></textarea><button class="go" id="addnote" data-t="add" hidden>Add</button></form>
+    <div class="chips" id="chips"></div>
+  </section>
+  </div>
+  <section class="month" aria-labelledby="month">
+    <div class="bar"><h2 id="month"></h2><div><button class="ic" id="prev" type="button"><svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button class="ic" id="next" type="button"><svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div></div>
+    <div class="grid" id="grid"></div>
+    <p class="sum" id="sum"></p>
+    <details id="stats"><summary><span data-t="stats">By habit</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><div id="bars"></div></details>
+  </section>
+</main>
+</div>
+<dialog id="sheet" aria-labelledby="shead">
+  <div class="top"><h2 id="shead" data-t="edit">Edit habit</h2><button class="ic" id="shut" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <label class="vh" for="rename" data-t="name">Name</label><input class="name" id="rename" maxlength="60" autocomplete="off" enterkeyhint="done">
+  <fieldset><legend data-t="goal">Days a week</legend><div class="goal" id="goal"></div><p class="help" id="help"></p></fieldset>
+  <div class="acts">
+    <button type="button" id="up"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="up">Move up</span></button>
+    <button type="button" id="down"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span data-t="down">Move down</span></button>
+    <button type="button" id="del"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v5M13.5 11v5"/></svg><span><span data-t="del">Delete habit</span><small data-t="keeps">Its past days stay in your calendar.</small></span></button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button type="button" id="undo" data-t="undo">Undo</button></div>
+<script src="words.js" onerror="loadFailed()"></script>
+<script src="store.js" onerror="loadFailed()"></script>
+<script src="app.js" onerror="loadFailed()"></script>
+</body>
+</html>
